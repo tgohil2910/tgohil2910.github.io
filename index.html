@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prof. Tushar R. Gohil — Academic & Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Prof. Tushar R. Gohil — Assistant Professor at SCET Surat, Full-Stack Developer, Cloud & Cyber Security Expert, and Generative & Agentic AI Educator."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#about" class="brand">
+        <span class="brand-mark">TG</span>
+        <span>Prof. Tushar R. Gohil</span>
+      </a>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#publications">Publications</a>
+        <a href="#skills">Skills</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">&#9680;</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <button
+          id="menu-toggle"
+          class="icon-btn mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          Assistant Professor &middot; SCET, Surat
+        </div>
+        <h1>Prof. Tushar R. Gohil</h1>
+        <p class="hero-role">
+          Assistant Professor (IT / AI &amp; DS) &middot; Full-Stack Architect &middot; Generative AI, Cloud &amp; Cyber Security
+        </p>
+        <p class="hero-bio">
+          M.Tech in Computer Science and Engineering with over 21 years of teaching experience at
+          Sarvajanik College of Engineering &amp; Technology (SCET), Surat. I build institutional full-stack
+          platforms, cloud-native systems, and hands-on industry curricula spanning Agentic AI, RAG,
+          databases, and modern web engineering.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">Explore Projects &amp; Curricula</a>
+          <a class="btn btn-secondary" href="https://github.com/tgohil2910" target="_blank" rel="noopener noreferrer">
+            GitHub (@tgohil2910)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/codebytushar" target="_blank" rel="noopener noreferrer">
+            GitHub (@codebytushar)
+          </a>
+        </div>
+
+        <div class="stats-grid" aria-label="Profile highlights">
+          <div class="stat-card">
+            <div class="stat-value">21+ Years</div>
+            <div class="stat-label">Academic &amp; Engineering Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">SCET Surat</div>
+            <div class="stat-label">Dept. of IT / AI &amp; Data Science</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">32-Week</div>
+            <div class="stat-label">Generative &amp; Agentic AI Track</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">30+ Public</div>
+            <div class="stat-label">Open Labs, Apps &amp; Templates</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Selected Work</div>
+            <h2>Platforms, Curricula &amp; Open Repositories</h2>
+            <p class="section-subtitle">
+              Production institutional platforms, deep-tech training programs, and open-source repositories
+              across my <code>@tgohil2910</code> and <code>@codebytushar</code> accounts.
+            </p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="platforms">Platforms</button>
+            <button class="filter-btn" type="button" data-filter="ai">AI &amp; Data</button>
+            <button class="filter-btn" type="button" data-filter="curricula">Curricula</button>
+            <button class="filter-btn" type="button" data-filter="templates">Open Source</button>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card project-card" data-category="platforms">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">iHundred &mdash; 100 Activity Points System</h3>
+                <span class="badge badge-live">Live &middot; Public</span>
+              </div>
+              <p class="card-desc">
+                Full-stack institutional platform for SCET Surat managing student 100 Activity Points
+                submissions, HOD approvals, staff verifier workflows, notifications, and summary reports.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">PostgreSQL (Neon)</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://ihundred.scet.ac.in" target="_blank" rel="noopener noreferrer">
+                Live Portal &rarr;
+              </a>
+              <a class="card-link" href="https://github.com/codebytushar/ihundred_v3" target="_blank" rel="noopener noreferrer">
+                GitHub Repo &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="platforms">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">iExam &mdash; Moodle Exam Companion</h3>
+                <span class="badge badge-live">Live Platform</span>
+              </div>
+              <p class="card-desc">
+                Real-time online exam invigilation cockpit built for SCET, featuring pre-flight device
+                diagnostics, a silent SOS student helpdesk, tab-focus infraction tracking, and audit reports.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Moodle</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://i-exam.vercel.app" target="_blank" rel="noopener noreferrer">
+                Live App &rarr;
+              </a>
+              <span class="card-note">Institutional repository (private)</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="ai curricula">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Generative AI &amp; Agentic AI Program</h3>
+                <span class="badge badge-curr">32 Weeks &middot; 96 Hrs</span>
+              </div>
+              <p class="card-desc">
+                Five-module + capstone deep-tech curriculum taking engineers from transformer internals to
+                Enterprise Hybrid RAG (RAGAS eval), LoRA/QLoRA fine-tuning, multi-agent systems, and vLLM/FastAPI serving.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Transformers</span>
+                <span class="tag">Hybrid RAG</span>
+                <span class="tag">LoRA / QLoRA</span>
+                <span class="tag">Multi-Agent</span>
+                <span class="tag">vLLM</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <span class="card-note">5 production system deliverables &middot; Enrolled cohort curriculum</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="ai curricula">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Industry-Ready IT Masterclass</h3>
+                <span class="badge badge-curr">14 Weeks &middot; 112 Hrs</span>
+              </div>
+              <p class="card-desc">
+                Project-driven masterclass at SCET Surat (co-designed with Prof. Ashish Kharvar) covering
+                Python, DSA, Data Science, Machine Learning, LLMs, AI Agents, Security, and a capstone ship.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">DSA</span>
+                <span class="tag">ML</span>
+                <span class="tag">LLMs &amp; Agents</span>
+                <span class="tag">Security</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <span class="card-note">SCET IT / AI &amp; DS cohort program</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="ai">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">LLM Zoomcamp 2026 &mdash; Agentic RAG</h3>
+                <span class="badge">Public Repos</span>
+              </div>
+              <p class="card-desc">
+                Hands-on notebooks and Python modules exploring Agentic RAG, vector search, retrieval
+                evaluation, and LLM workflow orchestration.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Jupyter</span>
+                <span class="tag">Agentic RAG</span>
+                <span class="tag">Vector Search</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/tgohil2910/llm-zoomcamp-2026-code" target="_blank" rel="noopener noreferrer">
+                Code Repo &rarr;
+              </a>
+              <a class="card-link" href="https://github.com/tgohil2910/llm-zoomcamp-2026-hws" target="_blank" rel="noopener noreferrer">
+                Coursework &rarr;
+              </a>
+              <a class="card-link" href="https://github.com/codebytushar/llm-zoom" target="_blank" rel="noopener noreferrer">
+                Notebooks &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="ai">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Data Engineering Zoomcamp</h3>
+                <span class="badge">Public Repo</span>
+              </div>
+              <p class="card-desc">
+                End-to-end data engineering pipelines covering containerization, workflow orchestration,
+                cloud data warehousing, and analytics engineering with dbt.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">dbt</span>
+                <span class="tag">Data Warehouse</span>
+                <span class="tag">Orchestration</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/tgohil2910/Data-Engineering-Zoomcamp" target="_blank" rel="noopener noreferrer">
+                GitHub Repo &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="curricula templates">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Power BI &amp; DAX Masterclass Deck</h3>
+                <span class="badge badge-live">Live &middot; Public</span>
+              </div>
+              <p class="card-desc">
+                Interactive multi-module web presentation on Power BI learning paths, DAX syntax, and
+                data types created for a guest lecture at S. R. Luthra Institute of Management.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Power BI</span>
+                <span class="tag">DAX</span>
+                <span class="tag">HTML</span>
+                <span class="tag">Tailwind CSS</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://luthra-guest-lecture.vercel.app" target="_blank" rel="noopener noreferrer">
+                Live Deck &rarr;
+              </a>
+              <a class="card-link" href="https://github.com/tgohil2910/Luthra---05-02-2026" target="_blank" rel="noopener noreferrer">
+                GitHub Repo &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="platforms">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">IntraSuite &mdash; Digital Management System</h3>
+                <span class="badge badge-live">Live Platform</span>
+              </div>
+              <p class="card-desc">
+                Custom Next.js App Router dashboard and internal operations management platform deployed
+                for streamlined administrative workflows.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">PostgreSQL</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://intra-suite.vercel.app" target="_blank" rel="noopener noreferrer">
+                Live App &rarr;
+              </a>
+              <span class="card-note">Private repository</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="ai templates">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">AI Chatbot Web Application</h3>
+                <span class="badge">Public Repo</span>
+              </div>
+              <p class="card-desc">
+                Full-stack conversational AI interface built with Next.js, Vercel AI SDK, Drizzle ORM,
+                and interactive code editing via CodeMirror.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">AI SDK</span>
+                <span class="tag">Drizzle ORM</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/tgohil2910/my-chatbot" target="_blank" rel="noopener noreferrer">
+                GitHub Repo &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="templates">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Student Portfolio Templates</h3>
+                <span class="badge">19+ Forks</span>
+              </div>
+              <p class="card-desc">
+                Clean Next.js + TypeScript starter portfolios designed to help students and developers
+                publish responsive engineering portfolios rapidly.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Next.js</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind CSS</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a class="card-link" href="https://github.com/codebytushar/SamplePortFolio" target="_blank" rel="noopener noreferrer">
+                SamplePortFolio &rarr;
+              </a>
+              <a class="card-link" href="https://github.com/codebytushar/SamplePortFolioAdv" target="_blank" rel="noopener noreferrer">
+                SamplePortFolioAdv &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="teaching" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Open Courseware</div>
+            <h2>Teaching Labs &amp; Course Templates</h2>
+            <p class="section-subtitle">
+              Public classroom starter kits, interactive browser demos, and practical templates used in
+              undergraduate and postgraduate labs.
+            </p>
+          </div>
+        </div>
+
+        <div class="teaching-grid">
+          <div class="teaching-card">
+            <h3>Advanced Web Technology (AWT)</h3>
+            <p>
+              Practical templates (P2&ndash;P7) and interactive async/await &amp; Fetch API demonstrations hosted
+              directly on this site.
+            </p>
+            <div class="mini-links">
+              <a href="teachings/awt/even24/async-await.html">Demo: Async / Await &rarr;</a>
+              <a href="teachings/awt/even24/simple-fetch-async-await-try-catch.html">Demo: Fetch + Try/Catch &rarr;</a>
+              <a href="https://github.com/tgohil2910?tab=repositories&q=AWT_" target="_blank" rel="noopener noreferrer">
+                AWT_P2&ndash;P7 Templates on GitHub &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="teaching-card">
+            <h3>NoSQL Databases Labs</h3>
+            <p>
+              Hands-on JavaScript and Java starter templates for document and non-relational database
+              practicals (Labs 3&ndash;6).
+            </p>
+            <div class="mini-links">
+              <a href="https://github.com/tgohil2910?tab=repositories&q=NOSQL_" target="_blank" rel="noopener noreferrer">
+                NOSQL Lab Templates &rarr;
+              </a>
+              <a href="https://github.com/tgohil2910/Lab1-Starter" target="_blank" rel="noopener noreferrer">
+                Lab1-Starter &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="teaching-card">
+            <h3>Core CS &amp; Practical Repos</h3>
+            <p>
+              Java OOP and web practical repositories supporting foundational programming courses.
+            </p>
+            <div class="mini-links">
+              <a href="https://github.com/codebytushar/bcsl043-1" target="_blank" rel="noopener noreferrer">
+                bcsl043-1 (Java) &rarr;
+              </a>
+              <a href="https://github.com/codebytushar/bcsl057-Oct25" target="_blank" rel="noopener noreferrer">
+                bcsl057-Oct25 (HTML) &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Research &amp; Talks</div>
+            <h2>Recent Publications &amp; Guest Lectures</h2>
+          </div>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-item">
+            <div class="pub-type">Technical Paper</div>
+            <h3>The Standardization of Agency: A Technical Analysis of the Model Context Protocol (MCP)</h3>
+            <p>Architecture and Enterprise Use Cases (Paper ID 26).</p>
+          </article>
+
+          <article class="pub-item">
+            <div class="pub-type">Invited Guest Lecture &middot; Feb 2026</div>
+            <h3>Introduction to DAX Syntax &amp; Data Types &mdash; Power BI Masterclass</h3>
+            <p>
+              Expert guest lecture delivered at the S. R. Luthra Institute of Management.
+              <a class="card-link" href="https://luthra-guest-lecture.vercel.app" target="_blank" rel="noopener noreferrer">
+                View Interactive Slides &rarr;
+              </a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Capabilities</div>
+            <h2>Technical Expertise</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>AI, LLMs &amp; Data</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Generative AI</span>
+              <span class="skill-pill">Agentic AI &amp; MCP</span>
+              <span class="skill-pill">Hybrid RAG</span>
+              <span class="skill-pill">PEFT / LoRA / QLoRA</span>
+              <span class="skill-pill">vLLM &amp; FastAPI</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Power BI &amp; DAX</span>
+              <span class="skill-pill">dbt</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Full-Stack Web</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Next.js</span>
+              <span class="skill-pill">React</span>
+              <span class="skill-pill">TypeScript</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">Node.js</span>
+              <span class="skill-pill">Express.js</span>
+              <span class="skill-pill">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Databases, Cloud &amp; Security</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill">MongoDB</span>
+              <span class="skill-pill">NoSQL</span>
+              <span class="skill-pill">AWS</span>
+              <span class="skill-pill">Azure</span>
+              <span class="skill-pill">Cloud Computing</span>
+              <span class="skill-pill">Cyber Security</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        &copy; <span id="current-year">2026</span> Prof. Tushar R. Gohil &middot; SCET, Surat.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/tgohil2910" target="_blank" rel="noopener noreferrer">github.com/tgohil2910</a>
+        <a href="https://github.com/codebytushar" target="_blank" rel="noopener noreferrer">github.com/codebytushar</a>
+        <a href="teachings/awt/even24/async-await.html">Teaching Demos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
