@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Year in Review — Prof. Tushar R. Gohil</title>
+  <style>
+    :root {
+      --bg-dark: #09090f;
+      --bg-card: #141422;
+      --text-white: #ffffff;
+      --text-soft: #e2e8f0;
+      --accent-lime: #c8ff00;
+      --accent-pink: #ff3b81;
+      --accent-cyan: #22d3ee;
+      --accent-violet: #8b5cf6;
+      --accent-amber: #fbbf24;
+      --border-subtle: rgba(255, 255, 255, 0.16);
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Accessible focus */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent-lime);
+      outline-offset: 3px;
+    }
+
+    /* Sticky Top Wrapped Progress Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(9, 9, 15, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.65rem 1rem 0.55rem;
+    }
+
+    .top-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .seg-btn {
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .seg-btn.is-passed {
+      background: rgba(200, 255, 0, 0.6);
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent-lime);
+      transform: scaleY(1.35);
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-soft);
+    }
+
+    .top-nav-btns {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .mini-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Full-Screen Story Sections */
+    main {
+      width: 100%;
+    }
+
+    .story-slide {
+      min-height: 100svh;
+      width: 100%;
+      padding: 5.5rem 1.15rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Distinct Wrapped Gradient Themes */
+    .theme-cover {
+      background: radial-gradient(circle at 15% 20%, #6d28d9 0%, transparent 48%),
+                  radial-gradient(circle at 85% 80%, #db2777 0%, transparent 45%),
+                  #09090f;
+    }
+
+    .theme-1 {
+      background: radial-gradient(circle at 80% 20%, #059669 0%, transparent 48%),
+                  radial-gradient(circle at 15% 85%, #1d4ed8 0%, transparent 48%),
+                  #09101a;
+    }
+
+    .theme-2 {
+      background: radial-gradient(circle at 20% 20%, #d97706 0%, transparent 45%),
+                  radial-gradient(circle at 85% 75%, #be123c 0%, transparent 48%),
+                  #140b12;
+    }
+
+    .theme-3 {
+      background: radial-gradient(circle at 75% 20%, #0891b2 0%, transparent 46%),
+                  radial-gradient(circle at 18% 82%, #4f46e5 0%, transparent 48%),
+                  #08101c;
+    }
+
+    .theme-4 {
+      background: radial-gradient(circle at 20% 25%, #7c3aed 0%, transparent 48%),
+                  radial-gradient(circle at 82% 80%, #0d9488 0%, transparent 48%),
+                  #0e0b1a;
+    }
+
+    .theme-5 {
+      background: radial-gradient(circle at 82% 22%, #e11d48 0%, transparent 45%),
+                  radial-gradient(circle at 18% 80%, #2563eb 0%, transparent 50%),
+                  #100a18;
+    }
+
+    .theme-6 {
+      background: radial-gradient(circle at 22% 20%, #65a30d 0%, transparent 42%),
+                  radial-gradient(circle at 82% 82%, #7c3aed 0%, transparent 50%),
+                  #09120e;
+    }
+
+    .theme-close {
+      background: radial-gradient(circle at 50% 15%, #7c3aed 0%, transparent 50%),
+                  radial-gradient(circle at 80% 85%, #ff3b81 0%, transparent 45%),
+                  #09090f;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 780px;
+      background: rgba(18, 18, 30, 0.82);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 2rem 1.65rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 640px) {
+      .slide-card {
+        padding: 2.75rem 2.6rem;
+      }
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--accent-lime);
+      color: #09090f;
+    }
+
+    .pill-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-white);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-year {
+      font-size: clamp(4rem, 15vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin: 0 0 0.75rem;
+      background: linear-gradient(120deg, #c8ff00 0%, #22d3ee 55%, #ff3b81 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-stat {
+      font-size: clamp(3rem, 11vw, 5.25rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0.15rem 0 0.35rem;
+      color: var(--accent-lime);
+    }
+
+    .stat-caption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      margin: 0 0 1.15rem;
+    }
+
+    h1, h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 4.8vw, 2.55rem);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: clamp(1.06rem, 2.5vw, 1.25rem);
+      color: var(--text-soft);
+      margin: 0 0 1.25rem;
+      max-width: 62ch;
+    }
+
+    /* Quick cover stats grid */
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 1.4rem 0 1.6rem;
+    }
+
+    .mini-stat-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+    }
+
+    .mini-stat-num {
+      display: block;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--accent-lime);
+    }
+
+    .mini-stat-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 0.2rem;
+    }
+
+    /* Interactive Reveal Controls */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 1.25rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-lime {
+      background: var(--accent-lime);
+      color: #09090f;
+    }
+
+    .cta-lime:hover {
+      background: #dcff54;
+    }
+
+    .cta-outline {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-white);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .cta-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Reveal Drawer */
+    .reveal-box {
+      margin-top: 1.15rem;
+      background: rgba(9, 9, 15, 0.78);
+      border: 1.5px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 1.05rem 1.2rem;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .reveal-box[hidden] {
+      display: none;
+    }
+
+    .reveal-title {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
+    }
+
+    .reveal-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+    }
+
+    .reveal-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text-white);
+    }
+
+    /* Celebration Burst Box on Closing Screen */
+    .cheers-status {
+      margin-top: 0.9rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-lime);
+      min-height: 1.5rem;
+    }
+
+    .confetti-layer {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .confetti-bit {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      animation: confettiFall 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    .footer-note {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translateY(-10vh) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(105vh) rotate(540deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal-box,
+      .confetti-bit,
+      .seg-btn {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Wrapped Progress Bar -->
+  <header class="top-bar" role="region" aria-label="Story progress">
+    <div class="top-bar-inner">
+      <div class="progress-segments" id="progress-segments" aria-label="Jump to slide">
+        <button type="button" class="seg-btn is-active" data-target="slide-0" aria-label="Slide 1: 2026 Cover"></button>
+        <button type="button" class="seg-btn" data-target="slide-1" aria-label="Slide 2: January and February"></button>
+        <button type="button" class="seg-btn" data-target="slide-2" aria-label="Slide 3: February Lecture"></button>
+        <button type="button" class="seg-btn" data-target="slide-3" aria-label="Slide 4: April Exchange"></button>
+        <button type="button" class="seg-btn" data-target="slide-4" aria-label="Slide 5: Summer AI Build"></button>
+        <button type="button" class="seg-btn" data-target="slide-5" aria-label="Slide 6: 2026 Papers"></button>
+        <button type="button" class="seg-btn" data-target="slide-6" aria-label="Slide 7: Fall Curriculum and Open Source"></button>
+        <button type="button" class="seg-btn" data-target="slide-7" aria-label="Slide 8: Closing"></button>
+      </div>
+      <div class="top-meta">
+        <span id="slide-counter" aria-live="polite">1 / 8 &bull; 2026 Wrapped</span>
+        <div class="top-nav-btns">
+          <button type="button" class="mini-btn" id="btn-prev">&uarr; Prev</button>
+          <button type="button" class="mini-btn" id="btn-next">Next &darr;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <main>
+    <!-- Slide 0: Opening Title -->
+    <section class="story-slide theme-cover" id="slide-0" data-index="0" data-label="2026 Wrapped" aria-labelledby="title-0">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">Year in Review</span>
+          <span class="pill pill-outline">SCET, Surat &bull; Builder &amp; Educator</span>
+        </div>
+        <p class="hero-year" aria-hidden="true">2026</p>
+        <h1 id="title-0">Prof. Tushar R. Gohil&rsquo;s 2026 Wrapped</h1>
+        <p class="lead">
+          Twenty-one years into teaching and building software systems, 2026 turned into a year of shipping starter labs, publishing agentic AI &amp; cloud research, teaching across borders, and contributing to open source.
+        </p>
+
+        <div class="cover-stats">
+          <div class="mini-stat-box">
+            <span class="mini-stat-num">28</span>
+            <span class="mini-stat-label">Public GitHub repos pushed in 2026</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num">2</span>
+            <span class="mini-stat-label">Peer-reviewed 2026 research papers</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num">72 hrs</span>
+            <span class="mini-stat-label">New Forward Deployed Engineer track</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <a href="#slide-1" class="cta-btn cta-lime">Start the 2026 Story &darr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 1: Jan-Feb 2026 -->
+    <section class="story-slide theme-1" id="slide-1" data-index="1" data-label="Jan–Feb 2026" aria-labelledby="title-1">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">January &ndash; February 2026</span>
+          <span class="pill pill-outline">Moment 1 of 6</span>
+        </div>
+        <p class="hero-stat">18</p>
+        <p class="stat-caption">Lab Starters &amp; Templates Pushed</p>
+        <h2 id="title-1">Launching the Spring Lab Sprint</h2>
+        <p class="lead">
+          Kicked off the year building 18 hands-on Advanced Web Technology and NoSQL template repos so students could jump straight into real code from day one.
+        </p>
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="cta-btn cta-outline reveal-toggle"
+            aria-expanded="false"
+            aria-controls="reveal-1"
+          >
+            Tap to peek inside the sprint &rarr;
+          </button>
+          <a href="#slide-2" class="cta-btn cta-lime">Next Moment &darr;</a>
+        </div>
+
+        <div class="reveal-box" id="reveal-1" hidden>
+          <p class="reveal-title">Behind the Code</p>
+          <p style="margin: 0; color: #e2e8f0;">
+            Between January 6 and February 10, templates rolled out across JavaScript, HTML, and Java for <em>Advanced Web Technology (BTIT14603)</em> and <em>NoSQL Databases</em>.
+          </p>
+          <div class="tag-row">
+            <span class="chip">Lab1-Starter</span>
+            <span class="chip">AWT_P2 &ndash; P7</span>
+            <span class="chip">NOSQL_Lab3 &ndash; Lab6</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 2: Feb 5, 2026 -->
+    <section class="story-slide theme-2" id="slide-2" data-index="2" data-label="Feb 2026" aria-labelledby="title-2">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">February 2026</span>
+          <span class="pill pill-outline">Moment 2 of 6</span>
+        </div>
+        <p class="hero-stat">1</p>
+        <p class="stat-caption">Custom Live Deck Built for a Guest Talk</p>
+        <h2 id="title-2">Power BI &amp; DAX Masterclass on the Road</h2>
+        <p class="lead">
+          Delivered an invited guest lecture on <em>Introduction to DAX Syntax &amp; Data Types</em> at S. R. Luthra Institute of Management, complete with an interactive deployed slide deck.
+        </p>
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="cta-btn cta-outline reveal-toggle"
+            aria-expanded="false"
+            aria-controls="reveal-2"
+          >
+            Tap for the talk takeaway &rarr;
+          </button>
+          <a href="#slide-3" class="cta-btn cta-lime">Next Moment &darr;</a>
+        </div>
+
+        <div class="reveal-box" id="reveal-2" hidden>
+          <p class="reveal-title">Why It Mattered</p>
+          <p style="margin: 0; color: #e2e8f0;">
+            Instead of static slides, the February 5 session shipped as a live interactive web presentation (<code>Luthra---05-02-2026</code>) so learners could revisit DAX formulas anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 3: Apr 20, 2026 -->
+    <section class="story-slide theme-3" id="slide-3" data-index="3" data-label="Apr 2026" aria-labelledby="title-3">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">April 2026</span>
+          <span class="pill pill-outline">Moment 3 of 6</span>
+        </div>
+        <p class="hero-stat">2 Tools</p>
+        <p class="stat-caption">Wireshark &amp; Nmap in Live Exchange Action</p>
+        <h2 id="title-3">India&ndash;Bhutan Cyber Defense Exchange</h2>
+        <p class="lead">
+          Led a hands-on workshop on <em>Practical Cyber Defense with Wireshark and Nmap</em> for the India&ndash;Bhutan Foundation Student &amp; Faculty Exchange Program.
+        </p>
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="cta-btn cta-outline reveal-toggle"
+            aria-expanded="false"
+            aria-controls="reveal-3"
+          >
+            Tap for workshop highlight &rarr;
+          </button>
+          <a href="#slide-4" class="cta-btn cta-lime">Next Moment &darr;</a>
+        </div>
+
+        <div class="reveal-box" id="reveal-3" hidden>
+          <p class="reveal-title">Exchange Spotlight (April 20, 2026)</p>
+          <p style="margin: 0; color: #e2e8f0;">
+            Brought packet inspection and network discovery to visiting students and faculty offline—bridging classroom theory with real defensive security habits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 4: Jun-Jul 2026 -->
+    <section class="story-slide theme-4" id="slide-4" data-index="4" data-label="Jun–Jul 2026" aria-labelledby="title-4">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">June &ndash; July 2026</span>
+          <span class="pill pill-outline">Moment 4 of 6</span>
+        </div>
+        <p class="hero-stat">3 Repos</p>
+        <p class="stat-caption">Jupyter Notebooks Built Over Summer</p>
+        <h2 id="title-4">Deep Dive in LLM Zoomcamp 2026</h2>
+        <p class="lead">
+          Turned summer break into build season—coding Agentic RAG pipelines, vector search experiments, and LLM orchestration notebooks across three Zoomcamp repositories.
+        </p>
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="cta-btn cta-outline reveal-toggle"
+            aria-expanded="false"
+            aria-controls="reveal-4"
+          >
+            Tap to see what was built &rarr;
+          </button>
+          <a href="#slide-5" class="cta-btn cta-lime">Next Moment &darr;</a>
+        </div>
+
+        <div class="reveal-box" id="reveal-4" hidden>
+          <p class="reveal-title">Summer Repositories</p>
+          <ul class="reveal-list">
+            <li><code>llm-zoomcamp-2026-code</code> &mdash; working RAG &amp; retrieval notebooks</li>
+            <li><code>llm-zoomcamp-2026-hws</code> &amp; <code>hw-1</code> &mdash; evaluated homework experiments</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 5: 2026 Research Publications -->
+    <section class="story-slide theme-5" id="slide-5" data-index="5" data-label="2026 Research" aria-labelledby="title-5">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">2026 Publications</span>
+          <span class="pill pill-outline">Moment 5 of 6</span>
+        </div>
+        <p class="hero-stat">2 Papers</p>
+        <p class="stat-caption">Peer-Reviewed Milestones (9 Total)</p>
+        <h2 id="title-5">Cloud Security Meets Agentic Standards</h2>
+        <p class="lead">
+          Published two peer-reviewed 2026 papers: one on practical AWS threat monitoring with Prefect, and one dissecting the Model Context Protocol (MCP) for enterprise AI.
+        </p>
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="cta-btn cta-outline reveal-toggle"
+            aria-expanded="false"
+            aria-controls="reveal-5"
+          >
+            Tap to reveal both 2026 titles &rarr;
+          </button>
+          <a href="#slide-6" class="cta-btn cta-lime">Next Moment &darr;</a>
+        </div>
+
+        <div class="reveal-box" id="reveal-5" hidden>
+          <p class="reveal-title">Published in 2026</p>
+          <ul class="reveal-list">
+            <li><strong>Cloud Security:</strong> <em>A Cloud-Integrated Threat Monitoring Pipeline Using AWS CloudWatch Logs and Prefect Orchestration: Design and Practical Evaluation</em></li>
+            <li><strong>Agentic AI:</strong> <em>The Standardization of Agency: A Technical Analysis of the Model Context Protocol (MCP), Architecture, and Enterprise Use Cases</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 6: Nov-Dec 2026 (Primary Interactive Reveal) -->
+    <section class="story-slide theme-6" id="slide-6" data-index="6" data-label="Nov–Dec 2026" aria-labelledby="title-6">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">November &ndash; December 2026</span>
+          <span class="pill pill-outline">Moment 6 of 6 &bull; Interactive</span>
+        </div>
+        <p class="hero-stat">12 Weeks</p>
+        <p class="stat-caption">72-Hour Curriculum + Open Source PR</p>
+        <h2 id="title-6">Forward Deployed Engineer &amp; Open Source</h2>
+        <p class="lead">
+          Closed the year launching a 15-step <em>Forward Deployed Engineer</em> track with Pytest labs, landing a PR in <code>calcom/cal.diy</code>, and spinning up fresh Java labs in December.
+        </p>
+
+        <div class="action-row">
+          <button
+            type="button"
+            class="cta-btn cta-lime reveal-toggle"
+            aria-expanded="false"
+            aria-controls="reveal-6"
+          >
+            Tap to unpack Course 119 &amp; PR #30646 &rarr;
+          </button>
+          <a href="#slide-7" class="cta-btn cta-outline">To the Finale &darr;</a>
+        </div>
+
+        <div class="reveal-box" id="reveal-6" hidden>
+          <p class="reveal-title">What Shipped in Late 2026</p>
+          <ul class="reveal-list">
+            <li><strong>Forward Deployed Engineer (Steps 0&ndash;14):</strong> Context/RAG, Agent Harnesses, Evals, Inference &amp; Voice AI + companion Python Pytest suites.</li>
+            <li><strong>Open Source (<code>calcom/cal.diy</code> PR #30646):</strong> Fixed admin account deletion handling with Vitest coverage for admin and 2FA flows.</li>
+            <li><strong>December Refresh:</strong> Updated GitHub profile, portfolio site, and Java lab starters (<code>mylab1</code>, <code>mylab2</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Screen -->
+    <section class="story-slide theme-close" id="slide-7" data-index="7" data-label="Thank You" aria-labelledby="title-7">
+      <div class="slide-card">
+        <div class="kicker-row">
+          <span class="pill">Onward to 2027</span>
+          <span class="pill pill-outline">21 Years &amp; Counting</span>
+        </div>
+        <h2 id="title-7">Thank You for Sharing 2026 With Me</h2>
+        <p class="lead">
+          To every student who debugged a tough lab, colleagues who collaborated on new curricula, and friends and family who cheered along the way&mdash;here&rsquo;s to even bolder building in 2027.
+        </p>
+
+        <div class="action-row">
+          <button type="button" class="cta-btn cta-lime" id="btn-celebrate">
+            Celebrate 2026!
+          </button>
+          <a href="https://github.com/tgohil2910" target="_blank" rel="noopener noreferrer" class="cta-btn cta-outline">
+            GitHub (@tgohil2910)
+          </a>
+          <a href="https://tgohil2910.github.io/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-outline">
+            Portfolio
+          </a>
+          <a href="#slide-0" class="cta-btn cta-outline">
+            Replay from Top &uarr;
+          </a>
+        </div>
+
+        <p class="cheers-status" id="cheers-status" aria-live="polite"></p>
+
+        <p class="footer-note">
+          Built as an interactive Spotify Wrapped&ndash;inspired web app for the 2026 Year in Review project. No visitor data is collected or stored.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".story-slide"));
+      var segButtons = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
+      var counterEl = document.getElementById("slide-counter");
+      var btnPrev = document.getElementById("btn-prev");
+      var btnNext = document.getElementById("btn-next");
+      var currentIdx = 0;
+
+      function setActiveSlide(idx) {
+        if (idx < 0 || idx >= slides.length) return;
+        currentIdx = idx;
+        var label = slides[idx].getAttribute("data-label") || "";
+        counterEl.textContent = (idx + 1) + " / " + slides.length + " \u2022 " + label;
+        segButtons.forEach(function (btn, i) {
+          btn.classList.toggle("is-active", i === idx);
+          btn.classList.toggle("is-passed", i < idx);
+          btn.setAttribute("aria-current", i === idx ? "true" : "false");
+        });
+      }
+
+      function jumpToSlide(idx) {
+        var clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        slides[clamped].scrollIntoView({ behavior: "smooth", block: "start" });
+        setActiveSlide(clamped);
+      }
+
+      segButtons.forEach(function (btn, i) {
+        btn.addEventListener("click", function () {
+          jumpToSlide(i);
+        });
+      });
+
+      btnPrev.addEventListener("click", function () {
+        jumpToSlide(currentIdx - 1);
+      });
+
+      btnNext.addEventListener("click", function () {
+        jumpToSlide(currentIdx + 1);
+      });
+
+      // Track active slide on scroll
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+              var idx = parseInt(entry.target.getAttribute("data-index"), 10);
+              if (!isNaN(idx)) setActiveSlide(idx);
+            }
+          });
+        }, { threshold: [0.45, 0.7] });
+
+        slides.forEach(function (s) {
+          observer.observe(s);
+        });
+      }
+
+      // Keyboard Left/Right navigation when not inside a link/button action
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          jumpToSlide(currentIdx + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          jumpToSlide(currentIdx - 1);
+        }
+      });
+
+      // Interactive tap-to-reveal drawers
+      var revealBtns = document.querySelectorAll(".reveal-toggle");
+      revealBtns.forEach(function (btn) {
+        var originalText = btn.textContent.trim();
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("aria-controls");
+          var box = document.getElementById(targetId);
+          var isOpen = btn.getAttribute("aria-expanded") === "true";
+          var nextOpen = !isOpen;
+          btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+          if (box) box.hidden = !nextOpen;
+          btn.textContent = nextOpen ? "Hide details \u2191" : originalText;
+        });
+      });
+
+      // Closing screen celebration burst (local only, zero tracking)
+      var celebrateBtn = document.getElementById("btn-celebrate");
+      var cheersStatus = document.getElementById("cheers-status");
+      var confettiLayer = document.getElementById("confetti-layer");
+      var cheersCount = 0;
+      var colors = ["#c8ff00", "#ff3b81", "#22d3ee", "#8b5cf6", "#fbbf24"];
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      celebrateBtn.addEventListener("click", function () {
+        cheersCount += 1;
+        cheersStatus.textContent = cheersCount === 1
+          ? "Cheers to 2026! Ready for an even bigger 2027."
+          : "Celebrated " + cheersCount + " times \u2014 onward to 2027!";
+
+        if (prefersReduced || !confettiLayer) return;
+        for (var i = 0; i < 26; i++) {
+          var piece = document.createElement("span");
+          piece.className = "confetti-bit";
+          piece.style.left = Math.round(Math.random() * 100) + "vw";
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDelay = (Math.random() * 0.35).toFixed(2) + "s";
+          confettiLayer.appendChild(piece);
+          setTimeout((function (el) {
+            return function () {
+              if (el.parentNode) el.parentNode.removeChild(el);
+            };
+          })(piece), 1900);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
